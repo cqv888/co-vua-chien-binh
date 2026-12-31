@@ -6,6 +6,30 @@
 <title>Cờ Vua Chiến Binh</title>
 <meta name="theme-color" content="#2a1f3d">
 <meta name="description" content="Học và chơi cờ vua cho bé: bàn cờ 3D, đấu kiếm, chơi với máy, 2 bạn cùng máy, đấu online.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<!-- Bản GitHub Pages không có máy chủ, nên ô mật khẩu chạy ngay trong trang (gõ gì cũng vào). Bản Vercel dùng middleware.js. -->
+<style>html.khoa body{visibility:hidden}html.khoa #khoa{visibility:visible;position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:20px;background:#2a1f3d;font:17px/1.5 system-ui,sans-serif}
+#khoa form{width:100%;max-width:360px;padding:28px 24px;border-radius:18px;background:#3a2c54;border:1px solid #5b4a7c;color:#fff6e6}#khoa h1{font-size:22px;margin:0 0 16px}#khoa label{display:block;font-size:15px;margin-bottom:6px}
+#khoa input,#khoa button{width:100%;font:inherit;padding:12px 14px;border-radius:12px}#khoa input{border:1px solid #8c7bb0;background:#1f1630;color:inherit}#khoa button{margin-top:14px;background:#f2b636;color:#2a2233;font-weight:700}</style>
+<script>
+(function () {
+  if (!/\.github\.io$/.test(location.hostname)) return;
+  try { if (localStorage.getItem('cvcb_vao')) return; } catch (e) { }
+  document.documentElement.classList.add('khoa');
+  document.addEventListener('DOMContentLoaded', function () {
+    var d = document.createElement('div'); d.id = 'khoa';
+    d.innerHTML = '<form><h1>Game của gia đình</h1><label for="khoa-p">Mật khẩu</label><input id="khoa-p" type="password" autocomplete="off" autocapitalize="none" required><button>Vào chơi</button></form>';
+    ['keydown', 'keyup', 'keypress'].forEach(function (t) { d.addEventListener(t, function (e) { e.stopPropagation(); }); });
+    d.firstChild.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!d.querySelector('input').value.trim()) return;
+      try { localStorage.setItem('cvcb_vao', '1'); } catch (x) { }
+      document.documentElement.classList.remove('khoa'); d.remove();
+    });
+    document.body.appendChild(d); d.querySelector('input').focus();
+  });
+})();
+</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
